@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Smart Study BD — স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য নোট, কুইজ ও পরীক্ষার প্রস্তুতি।">
+<title>Smart Study BD | শিক্ষার সহজ ঠিকানা</title>
+<style>
+:root{--ink:#142b4a;--blue:#1769aa;--sky:#eaf4ff;--paper:#f7f9fc;--muted:#607086;--line:#e1e8f0;--gold:#f5b942}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:#26364a;font-family:Arial,"Noto Sans Bengali",sans-serif;line-height:1.65}
+header{background:var(--ink);color:#fff;padding:15px max(5%,calc((100% - 1120px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.brand{font-size:23px;font-weight:800;letter-spacing:.2px}nav{display:flex;gap:18px;flex-wrap:wrap}nav a{color:#eaf4ff;text-decoration:none;font-size:14px}nav a:hover{text-decoration:underline}
+.hero{padding:58px 5% 50px;text-align:center;background:linear-gradient(130deg,#e5f2ff,#fff 65%,#fdf7e9)}.hero-inner{max-width:850px;margin:auto}.eyebrow{color:var(--blue);font-weight:700}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.2;color:var(--ink);margin:10px 0}.hero p{color:var(--muted);max-width:680px;margin:12px auto 24px}
+.search{max-width:580px;margin:auto;display:flex;background:white;border:1px solid #d5e2ef;border-radius:12px;overflow:hidden;box-shadow:0 8px 25px #142b4a10}.search input{flex:1;min-width:0;border:0;padding:14px;font-size:16px;outline:none}.search button,.btn{border:0;background:var(--blue);color:#fff;padding:12px 18px;font-weight:700;border-radius:8px;cursor:pointer;text-decoration:none;display:inline-block}.search button{border-radius:0}
+main{max-width:1120px;margin:auto;padding:35px 5% 55px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-top:10px}.section-head h2{margin:0;color:var(--ink);font-size:25px}.section-head p{margin:0;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:17px;margin:18px 0 36px}.card{background:#fff;border:1px solid var(--line);border-radius:15px;padding:20px;box-shadow:0 5px 18px #142b4a08}.card .emoji{font-size:30px}.card h3{color:var(--ink);margin:7px 0}.card p{font-size:14px;color:var(--muted);margin:0 0 13px}.card a{font-size:14px}
+.resource{display:flex;flex-direction:column;align-items:flex-start}.tag{font-size:12px;background:var(--sky);color:var(--blue);padding:3px 9px;border-radius:30px;font-weight:700}
+.notice{background:#fff8e8;border-left:4px solid var(--gold);border-radius:9px;padding:15px 18px;margin:25px 0}.quiz{background:#fff;border:1px solid var(--line);padding:22px;border-radius:15px;margin-top:18px}.quiz button{margin:6px 6px 0 0;background:#edf4fb;color:var(--ink);border:1px solid #d5e2ef;padding:9px 13px;border-radius:8px;cursor:pointer}.quiz button:hover{background:var(--sky)}#feedback{font-weight:700;margin-top:10px}
+footer{background:var(--ink);color:#dce8f3;text-align:center;padding:27px 5%;font-size:14px}footer a{color:#fff}
+.empty{display:none;color:var(--muted);padding:12px}
+.quiz-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:18px}
+.quiz-controls select{padding:10px;border:1px solid #cbd8e6;border-radius:8px;background:#fff;font:inherit}
+.quiz-controls .start-btn,.quiz .next-btn{background:var(--blue);color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.question-card{border-top:1px solid var(--line);padding:16px 0}
+.question-meta{color:var(--muted);font-size:13px}
+.option{display:block;width:100%;text-align:left;margin:8px 0!important;padding:11px 13px!important;background:#f5f8fc!important;border:1px solid #dce5ef!important;color:var(--ink)!important}
+.option:disabled{cursor:default;opacity:1}
+.option.correct{background:#e6f6ed!important;border-color:#329b64!important}
+.option.wrong{background:#fff0ed!important;border-color:#d66b58!important}
+#resultArea{font-weight:700;margin-top:14px}
+.bank-note{font-size:13px;color:var(--muted);margin-top:12px}
+.progress{height:8px;background:#e8eef5;border-radius:20px;overflow:hidden;margin:10px 0}
+.progress span{display:block;height:100%;background:var(--blue);width:0}
+@media(max-width:620px){.quiz-controls{align-items:stretch}.quiz-controls label{width:100%}.quiz-controls select,.quiz-controls button{width:100%}}
+@media(max-width:620px){header{justify-content:center;text-align:center}nav{justify-content:center;gap:12px}.hero{padding:42px 5%}.search button{padding:12px}.section-head h2{font-size:22px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">📘 Smart Study BD</div>
+  <nav aria-label="প্রধান মেনু">
+    <a href="#home">হোম</a><a href="#subjects">শিক্ষার বিভাগ</a><a href="#resources">স্টাডি রিসোর্স</a><a href="#quiz">অনলাইন পরীক্ষা</a><a href="#about">আমাদের সম্পর্কে</a>
+  </nav>
+</header>
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="eyebrow">শিক্ষার সহজ ঠিকানা</div>
+    <h1>শেখা হোক আরও সহজ</h1>
+    <p>স্কুল, কলেজ ও বিশ্ববিদ্যালয়ের শিক্ষার্থীদের জন্য বিষয়ভিত্তিক নোট, অনুশীলন ও পরীক্ষার প্রস্তুতি—এক জায়গায়।</p>
+    <div class="search"><input id="searchInput" type="search" placeholder="যেমন: বাংলা, গণিত, ইংরেজি..." aria-label="শিক্ষাসামগ্রী খুঁজুন"><button onclick="searchCards()">খুঁজুন</button></div>
+  </div>
+</section>
+<main>
+  <section id="subjects">
+    <div class="section-head"><h2>📚 শিক্ষার বিভাগ</h2><p>নিজের শ্রেণি বা প্রয়োজন অনুযায়ী বেছে নাও</p></div>
+    <div class="grid searchable">
+      <article class="card"><div class="emoji">🏫</div><h3>স্কুল</h3><p>৬ষ্ঠ–১০ম শ্রেণির পাঠ্যবিষয়, অনুশীলন ও প্রস্তুতি।</p><span class="tag">মাধ্যমিক</span></article>
+      <article class="card"><div class="emoji">🎓</div><h3>কলেজ</h3><p>একাদশ–দ্বাদশ শ্রেণির বিষয়ভিত্তিক সহায়তা।</p><span class="tag">উচ্চমাধ্যমিক</span></article>
+      <article class="card"><div class="emoji">📖</div><h3>অনার্স ও বিশ্ববিদ্যালয়</h3><p>বিভিন্ন বিভাগের নোট, ধারণা ও পরীক্ষার প্রস্তুতি।</p><span class="tag">উচ্চশিক্ষা</span></article>
+      <article class="card"><div class="emoji">🧠</div><h3>ভর্তি ও চাকরির প্রস্তুতি</h3><p>বাংলা, ইংরেজি, গণিত ও সাধারণ জ্ঞান অনুশীলন।</p><span class="tag">প্রস্তুতি</span></article>
+    </div>
+    <p class="empty" id="emptyMessage">এই শব্দের সঙ্গে মেলে এমন বিভাগ পাওয়া যায়নি। অন্য শব্দ দিয়ে খুঁজে দেখো।</p>
+  </section>
+  <section id="resources">
+    <div class="section-head"><h2>📝 স্টাডি রিসোর্স</h2><p>ধাপে ধাপে আরও কনটেন্ট যোগ করা যাবে</p></div>
+    <div class="grid searchable">
+      <article class="card resource"><span class="emoji">📒</span><h3>বিষয়ভিত্তিক নোট</h3><p>সহজ ভাষায় অধ্যায়ভিত্তিক পড়ার উপকরণ।</p><span class="tag">শিগগিরই</span></article>
+      <article class="card resource"><span class="emoji">❓</span><h3>MCQ অনুশীলন</h3><p>নিজের প্রস্তুতি যাচাইয়ের জন্য বহুনির্বাচনী প্রশ্ন।</p><span class="tag">নমুনা কুইজ নিচে</span></article>
+      <article class="card resource"><span class="emoji">🧾</span><h3>মডেল টেস্ট</h3><p>পরীক্ষার আগে সময় ধরে অনুশীলনের ব্যবস্থা।</p><span class="tag">শিগগিরই</span></article>
+      <article class="card resource"><span class="emoji">📢</span><h3>শিক্ষা আপডেট</h3><p>রুটিন, ভর্তি ও শিক্ষাসংক্রান্ত বিজ্ঞপ্তি।</p><span class="tag">শিগগিরই</span></article>
+    </div>
+  </section>
+  <section id="quiz">
+    <div class="section-head"><h2>🧩 অনলাইন MCQ পরীক্ষা</h2><p>প্রশ্ন ব্যাংক থেকে অনুশীলন করো</p></div>
+    <div class="quiz">
+      <div class="quiz-controls">
+        <label for="subjectSelect"><strong>বিষয় নির্বাচন:</strong></label>
+        <select id="subjectSelect">
+          <option value="all">সব বিষয়</option>
+          <option value="বাংলা">বাংলা</option>
+          <option value="ইংরেজি">ইংরেজি</option>
+          <option value="সাধারণ জ্ঞান">সাধারণ জ্ঞান</option>
+          <option value="গণিত">গণিত</option>
+          <option value="বিজ্ঞান">বিজ্ঞান</option>
+        </select>
+        <label for="questionCount"><strong>প্রশ্নের সংখ্যা:</strong></label>
+        <select id="questionCount">
+          <option value="5">৫টি</option><option value="10" selected>১০টি</option><option value="15">১৫টি</option>
+        </select>
+        <button class="start-btn" onclick="startExam()">পরীক্ষা শুরু</button>
+      </div>
+      <div id="examArea" aria-live="polite">
+        <p>বিষয় ও প্রশ্নের সংখ্যা নির্বাচন করে <strong>পরীক্ষা শুরু</strong> চাপো। প্রতিবার প্রশ্ন ব্যাংক থেকে এলোমেলো প্রশ্ন আসবে।</p>
+      </div>
+      <div id="resultArea" aria-live="polite"></div>
+    </div>
+    <p class="bank-note">বর্তমান ডেমো প্রশ্ন ব্যাংকে ৩০টি নমুনা MCQ রয়েছে। এটি এই ব্রাউজারে চলা প্রাথমিক সংস্করণ; অনলাইনে সবার ফলাফল সংরক্ষণ ও অ্যাডমিন প্যানেল চালু করতে পরে সার্ভার/ডেটাবেজ যুক্ত করতে হবে।</p>
+  </section>
+  <div class="notice"><strong>গুরুত্বপূর্ণ:</strong> শিক্ষাসামগ্রী প্রকাশের আগে তথ্য যাচাই করো। অন্যের বই, নোট, ছবি বা প্রশ্নপত্র অনুমতি ছাড়া কপি করে প্রকাশ কোরো না।</div>
+  <section id="about"><div class="section-head"><h2>ℹ️ Smart Study BD সম্পর্কে</h2></div><p>Smart Study BD শিক্ষার্থীদের শেখা ও পরীক্ষার প্রস্তুতিতে সহায়তার জন্য তৈরি একটি শিক্ষামূলক ওয়েবসাইট। এখানে নির্ভরযোগ্য নোট, অনুশীলন ও শিক্ষাসংক্রান্ত তথ্য যুক্ত করা হবে।</p><p><strong>যোগাযোগ:</strong> এখানে তোমার ইমেইল বা যোগাযোগের তথ্য যোগ করো।</p></section>
+</main>
+<footer>© 2026 Smart Study BD · শিক্ষার সহজ ঠিকানা<br>শিক্ষার উপকরণ ব্যবহার করার আগে উৎস ও তথ্য যাচাই করে নাও।</footer>
+<script>
+function searchCards(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const cards=[...document.querySelectorAll('.searchable .card')];let shown=0;
+ cards.forEach(c=>{const match=!q||c.innerText.toLowerCase().includes(q);c.style.display=match?'':'none';if(match)shown++;});
+ document.getElementById('emptyMessage').style.display=shown?'none':'block';
+}
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')searchCards()});
+
+const questionBank = [
+{ s:'বাংলা', q:'বাংলা ভাষার আদি নিদর্শন কোনটি?', o:['চর্যাপদ','শ্রীকৃষ্ণকীর্তন','মঙ্গলকাব্য','গীতাঞ্জলি'], a:0 },
+{ s:'বাংলা', q:'‘সোনার তরী’ কাব্যগ্রন্থের রচয়িতা কে?', o:['কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর','জসীমউদ্‌দীন','জীবনানন্দ দাশ'], a:1 },
+{ s:'বাংলা', q:'‘বিদ্রোহী’ কবিতার কবি কে?', o:['সুকান্ত ভট্টাচার্য','মাইকেল মধুসূদন দত্ত','কাজী নজরুল ইসলাম','রবীন্দ্রনাথ ঠাকুর'], a:2 },
+{ s:'বাংলা', q:'‘পদ্মা নদীর মাঝি’ উপন্যাসের লেখক কে?', o:['মানিক বন্দ্যোপাধ্যায়','বিভূতিভূষণ বন্দ্যোপাধ্যায়','শরৎচন্দ্র চট্টোপাধ্যায়','তারাশঙ্কর বন্দ্যোপাধ্যায়'], a:0 },
+{ s:'বাংলা', q:'‘অগ্নিবীণা’ কার কাব্যগ্রন্থ?', o:['রবীন্দ্রনাথ ঠাকুর','কাজী নজরুল ইসলাম','জসীমউদ্‌দীন','সুকান্ত ভট্টাচার্য'], a:1 },
+{ s:'বাংলা', q:'‘নীলদর্পণ’ নাটকের রচয়িতা কে?', o:['দীনবন্ধু মিত্র','গিরিশচন্দ্র ঘোষ','মুনীর চৌধুরী','দ্বিজেন্দ্রলাল রায়'], a:0 },
+{ s:'ইংরেজি', q:'What is the plural form of “child”?', o:['Childs','Childes','Children','Childrens'], a:2 },
+{ s:'ইংরেজি', q:'Choose the correct spelling.', o:['Enviroment','Environment','Envirenment','Environmant'], a:1 },
+{ s:'ইংরেজি', q:'What is the antonym of “ancient”?', o:['Old','Historic','Modern','Past'], a:2 },
+{ s:'ইংরেজি', q:'Which one is a noun?', o:['Beautiful','Quickly','Honesty','Run'], a:2 },
+{ s:'ইংরেজি', q:'Choose the correct article: He is ___ honest man.', o:['a','an','the','no article'], a:1 },
+{ s:'ইংরেজি', q:'What is the past form of “go”?', o:['Goed','Gone','Went','Going'], a:2 },
+{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের জাতীয় ফুল কোনটি?', o:['গোলাপ','শাপলা','জবা','বেলি'], a:1 },
+{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের স্বাধীনতা দিবস কবে?', o:['২১ ফেব্রুয়ারি','২৬ মার্চ','১৬ ডিসেম্বর','৭ মার্চ'], a:1 },
+{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের জাতীয় স্মৃতিসৌধ কোথায় অবস্থিত?', o:['সাভার','মিরপুর','টঙ্গী','কুমিল্লা'], a:0 },
+{ s:'সাধারণ জ্ঞান', q:'জাতিসংঘ প্রতিষ্ঠিত হয় কত সালে?', o:['১৯৪৫','১৯৪৭','১৯৫২','১৯৬৫'], a:0 },
+{ s:'সাধারণ জ্ঞান', q:'বাংলাদেশের মুদ্রার নাম কী?', o:['রুপি','টাকা','দিনার','রিয়াল'], a:1 },
+{ s:'সাধারণ জ্ঞান', q:'বিশ্ব পরিবেশ দিবস পালিত হয় কবে?', o:['৫ জুন','৮ মার্চ','১ মে','১০ ডিসেম্বর'], a:0 },
+{ s:'গণিত', q:'১২ × ৮ = কত?', o:['৮৬','৯২','৯৬','১০৮'], a:2 },
+{ s:'গণিত', q:'২০০-এর ২৫% কত?', o:['২৫','৪০','৫০','৭৫'], a:2 },
+{ s:'গণিত', q:'একটি ত্রিভুজের তিন কোণের সমষ্টি কত?', o:['৯০°','১৮০°','২৭০°','৩৬০°'], a:1 },
+{ s:'গণিত', q:'৩/৪-এর দশমিক রূপ কোনটি?', o:['০.২৫','০.৫০','০.৭৫','১.২৫'], a:2 },
+{ s:'গণিত', q:'১৫ ও ২০-এর গ.সা.গু কত?', o:['৩','৫','১০','৬০'], a:1 },
+{ s:'গণিত', q:'বর্গক্ষেত্রের বাহু ৫ সেমি হলে ক্ষেত্রফল কত?', o:['১০ বর্গসেমি','২০ বর্গসেমি','২৫ বর্গসেমি','৩০ বর্গসেমি'], a:2 },
+{ s:'বিজ্ঞান', q:'উদ্ভিদ সালোকসংশ্লেষণের সময় কোন গ্যাস গ্রহণ করে?', o:['অক্সিজেন','কার্বন ডাই-অক্সাইড','নাইট্রোজেন','হাইড্রোজেন'], a:1 },
+{ s:'বিজ্ঞান', q:'মানবদেহে রক্ত পাম্প করে কোন অঙ্গ?', o:['ফুসফুস','যকৃত','হৃৎপিণ্ড','বৃক্ক'], a:2 },
+{ s:'বিজ্ঞান', q:'পানির রাসায়নিক সংকেত কী?', o:['CO₂','O₂','H₂O','NaCl'], a:2 },
+{ s:'বিজ্ঞান', q:'পৃথিবীর প্রাকৃতিক উপগ্রহ কোনটি?', o:['মঙ্গল','চাঁদ','সূর্য','শুক্র'], a:1 },
+{ s:'বিজ্ঞান', q:'মানবদেহের সবচেয়ে বড় অঙ্গ কোনটি?', o:['হৃদপিণ্ড','যকৃত','ত্বক','ফুসফুস'], a:2 },
+{ s:'বিজ্ঞান', q:'স্বাভাবিক বায়ুচাপে পানি কত ডিগ্রি সেলসিয়াসে ফুটে?', o:['০°','৫০°','১০০°','১২০°'], a:2 }
+];
+
+let examQuestions=[], current=0, score=0, answered=false;
+function shuffle(arr){return [...arr].sort(()=>Math.random()-.5)}
+function startExam(){
+ const subject=document.getElementById('subjectSelect').value;
+ const count=Number(document.getElementById('questionCount').value);
+ const pool=questionBank.filter(x=>subject==='all'||x.s===subject);
+ examQuestions=shuffle(pool).slice(0,Math.min(count,pool.length));
+ current=0;score=0;
+ document.getElementById('resultArea').textContent='';
+ renderQuestion();
+}
+function renderQuestion(){
+ const area=document.getElementById('examArea');
+ if(current>=examQuestions.length){finishExam();return;}
+ answered=false;
+ const item=examQuestions[current];
+ area.innerHTML=`<div class="question-meta">${item.s} · প্রশ্ন ${current+1}/${examQuestions.length}</div>
+ <div class="progress"><span style="width:${(current/examQuestions.length)*100}%"></span></div>
+ <div class="question-card"><h3>${item.q}</h3><div id="options"></div><div id="answerFeedback" aria-live="polite"></div></div>`;
+ const options=document.getElementById('options');
+ item.o.forEach((choice,i)=>{
+   const b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(0x0995+i)+'. '+choice;
+   b.onclick=()=>chooseAnswer(i);options.appendChild(b);
+ });
+}
+function chooseAnswer(index){
+ if(answered)return;answered=true;
+ const item=examQuestions[current], buttons=[...document.querySelectorAll('#options button')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('correct');if(i===index&&i!==item.a)b.classList.add('wrong');});
+ if(index===item.a)score++;
+ document.getElementById('answerFeedback').textContent=index===item.a?'সঠিক উত্তর!':'সঠিক উত্তর: '+item.o[item.a];
+ const next=document.createElement('button');next.className='next-btn';next.textContent=current===examQuestions.length-1?'ফলাফল দেখুন':'পরের প্রশ্ন';next.onclick=()=>{current++;renderQuestion();};
+ document.getElementById('examArea').appendChild(next);
+}
+function finishExam(){
+ document.getElementById('examArea').innerHTML='<h3>পরীক্ষা সম্পন্ন হয়েছে!</h3>';
+ const percent=Math.round(score/examQuestions.length*100);
+ document.getElementById('resultArea').textContent=`তোমার ফলাফল: ${score}/${examQuestions.length} · ${percent}%`;
+}
+</script>
+</body>
+</html>
